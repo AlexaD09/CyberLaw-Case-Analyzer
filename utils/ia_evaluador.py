@@ -16,8 +16,17 @@ API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 
 if not API_KEY:
+
+    try:
+        API_KEY = st.secrets["OPENROUTER_API_KEY"]
+
+    except Exception:
+        API_KEY = None
+
+
+if not API_KEY:
     raise Exception(
-        "No se encontró OPENROUTER_API_KEY en el archivo .env"
+        "No se encontró OPENROUTER_API_KEY"
     )
 
 
